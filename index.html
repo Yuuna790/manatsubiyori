@@ -5,18 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>星布谷地碎钱代肝</title>
     <style>
-        /* 莫兰迪色系：灰白 + 灰蓝 */
+        /* 莫兰迪色系：灰白 + 灰蓝，加入光晕背景以凸显毛玻璃 */
         :root {
-            --bg-gradient: linear-gradient(135deg, #eef1f5 0%, #d8e0e8 100%); /* 柔和的灰蓝背景渐变 */
-            --card-bg: rgba(255, 255, 255, 0.9); /* 带一点透明度的灰白 */
-            --card-bg-blue: #e6eaee; /* 浅灰蓝卡片背景 */
-            --text-main: #4a5568; /* 深灰蓝文字，不刺眼 */
-            --text-light: #7c8b9d; /* 浅灰蓝次要文字 */
-            --accent-color: #6b7b8d; /* 雾霾蓝/灰蓝色强调色 */
-            --highlight: #c28b8b; /* 莫兰迪豆沙红，用于强调提醒 */
-            --radius-lg: 20px;
-            --radius-md: 14px;
-            --shadow: 0 6px 20px rgba(107, 123, 141, 0.08); /* 柔和阴影 */
+            --bg-color: #d1d8e0; /* 底层灰蓝 */
+            --text-main: #3b4754; /* 深灰蓝文字 */
+            --text-light: #6e7c8c; /* 浅灰蓝文字 */
+            --accent: #546778; /* 强调色 */
+            --highlight: #b57c7c; /* 豆沙红，用于提示 */
+            
+            /* 毛玻璃核心参数 */
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(84, 103, 120, 0.15);
+            --glass-blur: blur(12px);
         }
 
         * {
@@ -27,7 +28,11 @@
 
         body {
             font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
-            background: var(--bg-gradient);
+            /* 背景加两个光晕，让毛玻璃更有层次 */
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.6) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(160, 180, 200, 0.5) 0%, transparent 50%);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -36,127 +41,66 @@
             padding: 20px;
         }
 
-        /* 便当盒主容器 */
-        .bento-container {
-            max-width: 600px;
+        /* 主容器：左右分栏 */
+        .layout-container {
+            display: flex;
+            max-width: 800px;
             width: 100%;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
+            gap: 20px;
+            align-items: stretch;
         }
 
-        /* 基础卡片样式 */
-        .bento-card {
-            background: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            backdrop-filter: blur(10px);
+        /* 通用毛玻璃卡片样式 */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            padding: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        /* ---- 左侧长条：综合信息 ---- */
+        .left-panel {
+            flex: 1.2;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            border: 1px solid rgba(255, 255, 255, 0.5); /* 细微的白色边框增加质感 */
+            justify-content: space-between;
         }
 
-        .bento-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(107, 123, 141, 0.12);
-        }
-
-        /* 头部大标题（横跨两列） */
-        .header-card {
-            grid-column: span 2;
-            text-align: center;
-            padding: 35px 20px;
-            background: var(--card-bg);
-            position: relative;
-        }
-
-        .header-card h1 {
-            font-size: 24px;
-            color: var(--accent-color);
-            margin-bottom: 12px;
-            letter-spacing: 1.5px;
-            font-weight: 600;
-        }
-
-        .header-card p {
-            font-size: 14px;
-            color: var(--text-light);
-            background: var(--card-bg-blue);
-            display: inline-block;
-            padding: 6px 16px;
-            border-radius: 20px;
-            letter-spacing: 1px;
-        }
-
-        /* 价格卡片组 */
-        .price-grid {
-            grid-column: span 2;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        .price-card {
-            background: var(--card-bg);
-            border-radius: var(--radius-md);
-            padding: 20px 10px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            border: 1px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        .price-card:hover {
-            border-color: var(--accent-color);
-            background: #ffffff;
-        }
-
-        .price-card .amount {
+        .header h1 {
             font-size: 22px;
-            font-weight: 600;
-            color: var(--accent-color);
-            margin-bottom: 6px;
+            color: var(--accent);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
         }
 
-        .price-card .desc {
+        .header .subtitle {
             font-size: 13px;
             color: var(--text-light);
+            background: rgba(255, 255, 255, 0.5);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 20px;
         }
 
-        /* 服务内容卡片 */
-        .service-card {
-            background: var(--card-bg-blue);
+        .info-section {
+            margin-bottom: 20px;
         }
 
-        .service-card h3 {
-            font-size: 16px;
-            margin-bottom: 10px;
-            color: var(--accent-color);
-            font-weight: 600;
+        .info-section h3 {
+            font-size: 15px;
+            color: var(--accent);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        .service-card p {
-            font-size: 14px;
-            line-height: 1.6;
-            color: var(--text-main);
-        }
-
-        /* 支付方式卡片 */
-        .payment-card {
-            background: var(--card-bg);
-        }
-        
-        .payment-card h3 {
-            font-size: 16px;
-            margin-bottom: 10px;
-            color: var(--accent-color);
-            font-weight: 600;
-        }
-
-        .payment-card p {
+        .info-section p {
             font-size: 14px;
             line-height: 1.6;
             color: var(--text-main);
@@ -167,95 +111,135 @@
             font-weight: 600;
         }
 
-        /* 备注卡片（横跨两列） */
-        .notes-card {
-            grid-column: span 2;
-            background: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 20px;
+        /* 底部备注小标签 */
+        .tags {
             display: flex;
-            justify-content: space-around;
-            align-items: center;
-            text-align: center;
-            box-shadow: var(--shadow);
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
+            margin-top: 15px;
         }
 
-        .notes-card .note-item {
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text-main);
+        .tag {
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--accent);
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* ---- 右侧：价格列表 ---- */
+        .right-panel {
+            flex: 0.8;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .price-item {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 16px 20px;
+            box-shadow: var(--glass-shadow);
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: space-between;
+            transition: transform 0.2s ease, background 0.2s ease;
         }
 
-        /* 响应式调整：手机端适配 */
-        @media (max-width: 500px) {
-            .price-grid {
+        .price-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        .price-item .amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Georgia', serif; /* 数字用衬线体显得精致 */
+        }
+
+        .price-item .desc {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* 移动端响应式：折叠为上下结构 */
+        @media (max-width: 650px) {
+            .layout-container {
+                flex-direction: column;
+            }
+            .left-panel, .right-panel {
+                width: 100%;
+            }
+            .right-panel {
+                display: grid;
                 grid-template-columns: repeat(2, 1fr);
             }
-            .notes-card {
-                flex-direction: column;
-                gap: 16px;
+            .glass-panel {
+                padding: 24px;
             }
-            .bento-container {
-                gap: 12px;
-            }
-            .header-card h1 {
-                font-size: 20px;
+        }
+        
+        @media (max-width: 400px) {
+            .right-panel {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="bento-container">
+    <div class="layout-container">
         
-        <!-- 头部：标题 -->
-        <div class="bento-card header-card">
-            <h1>呼噜呼咪 · 星布谷地代肝</h1>
-            <p>✨ 真·瘾大代肝 ✨</p >
+        <!-- 左侧：长条信息区 -->
+        <div class="glass-panel left-panel">
+            <div>
+                <div class="header">
+                    <h1>呼噜呼咪 · 代肝铺</h1>
+                    <div class="subtitle">✨ 星布谷地 真·瘾大代肝 ✨</div>
+                </div>
+
+                <div class="info-section">
+                    <h3>🎣 承接内容</h3>
+                    <p>钓鱼 ➕ 赶海<br>纯手工代肝，安全可靠不封号</p >
+                </div>
+
+                <div class="info-section">
+                    <h3>💳 交易方式</h3>
+                    <p>🐟 小黄鱼 / 💚 绿色软件均可<br>
+                    <span class="highlight">※ 绿色软件需先付后肝哦！</span></p >
+                </div>
+            </div>
+
+            <div class="tags">
+                <span class="tag">🍱 我自备“菜”</span>
+                <span class="tag">⏳ 每天限量接 6 单</span>
+            </div>
         </div>
 
-        <!-- 价格表部分 -->
-        <div class="price-grid">
-            <div class="price-card">
-                <div class="amount">4r</div>
-                <div class="desc">1000 碎钱</div>
+        <!-- 右侧：价格方块区 -->
+        <div class="right-panel">
+            <div class="price-item">
+                <span class="amount">4r</span>
+                <span class="desc">1000 碎钱</span>
             </div>
-            <div class="price-card">
-                <div class="amount">11r</div>
-                <div class="desc">3000 碎钱</div>
+            <div class="price-item">
+                <span class="amount">11r</span>
+                <span class="desc">3000 碎钱</span>
             </div>
-            <div class="price-card">
-                <div class="amount">18r</div>
-                <div class="desc">5000 碎钱</div>
+            <div class="price-item">
+                <span class="amount">18r</span>
+                <span class="desc">5000 碎钱</span>
             </div>
-            <div class="price-card">
-                <div class="amount">38r</div>
-                <div class="desc">10000 碎钱</div>
+            <div class="price-item">
+                <span class="amount">38r</span>
+                <span class="desc">10000 碎钱</span>
             </div>
-        </div>
-
-        <!-- 服务内容 -->
-        <div class="bento-card service-card">
-            <h3>🎣 承接内容</h3>
-            <p>钓鱼 ➕ 赶海<br>纯手工代肝，安全可靠</p >
-        </div>
-
-        <!-- 支付方式 -->
-        <div class="bento-card payment-card">
-            <h3>💳 交易方式</h3>
-            <p>🐟 小黄鱼 / 💚 绿色软件均可<br>
-            <span class="highlight">绿色软件需先付后肝哦！</span></p >
-        </div>
-
-        <!-- 底部备注（横跨） -->
-        <div class="notes-card">
-            <div class="note-item">🍱 我自备“菜”（体力/材料）</div>
-            <div class="note-item">⏳ 每天限量接 <strong>6</strong> 单~</div>
         </div>
 
     </div>
