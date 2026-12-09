@@ -26,16 +26,7 @@
             padding: 0;
         }
 
-        body
-        
-        <!-- 头部区域：包含头像和文字 -->
-<div class="header-profile">
-    <div class="avatar-container">
-        <!-- 👇 在这里替换你的头像 URL 👇 -->
-        < img src="https://api.dicebear.com/7.x/notionists/svg?seed=manatsubiyori&backgroundColor=e6eaee" alt="个人头像">
-    </div>
-        
-        {
+        body {
             font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
             /* 背景加两个光晕，让毛玻璃更有层次 */
             background-color: var(--bg-color);
@@ -79,21 +70,48 @@
             justify-content: space-between;
         }
 
-        .header h1 {
+        /* 头像与标题的横向布局 */
+        .header-profile {
+            display: flex;
+            align-items: center;
+            gap: 16px; /* 头像和文字的间距 */
+            margin-bottom: 24px;
+        }
+
+        /* 头像容器：圆形、毛玻璃边框、柔和阴影 */
+        .avatar-container {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0; /* 防止头像被挤压 */
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 12px rgba(84, 103, 120, 0.15);
+            background-color: #eef1f5; /* 图片加载失败时的底色 */
+        }
+
+        /* 头像图片自适应填满 */
+        .avatar-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .header-text h1 {
             font-size: 22px;
             color: var(--accent);
             letter-spacing: 1px;
             margin-bottom: 8px;
         }
 
-        .header .subtitle {
+        .header-text .subtitle {
             font-size: 13px;
             color: var(--text-light);
             background: rgba(255, 255, 255, 0.5);
             display: inline-block;
             padding: 4px 12px;
             border-radius: 12px;
-            margin-bottom: 20px;
         }
 
         .info-section {
@@ -192,11 +210,19 @@
             .glass-panel {
                 padding: 24px;
             }
+            .header-text h1 {
+                font-size: 20px;
+            }
         }
         
         @media (max-width: 400px) {
             .right-panel {
                 grid-template-columns: 1fr;
+            }
+            .header-profile {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
             }
         }
     </style>
@@ -208,9 +234,16 @@
         <!-- 左侧：长条信息区 -->
         <div class="glass-panel left-panel">
             <div>
-                <div class="header">
-                    <h1>呼噜呼咪</h1>
-                    <div class="subtitle">✨ 星布谷地 真·瘾大代肝 ✨</div>
+                <!-- 头部区域：包含头像和文字 -->
+                <div class="header-profile">
+                    <div class="avatar-container">
+                        <!-- 👇 在这里替换你的头像 URL 👇 -->
+                        < img src="https://api.dicebear.com/7.x/notionists/svg?seed=manatsubiyori&backgroundColor=e6eaee" alt="个人头像">
+                    </div>
+                    <div class="header-text">
+                        <h1>呼噜呼咪 · 代肝铺</h1>
+                        <div class="subtitle">✨ 星布谷地 真·瘾大代肝 ✨</div>
+                    </div>
                 </div>
 
                 <div class="info-section">
@@ -220,14 +253,14 @@
 
                 <div class="info-section">
                     <h3>💳 交易方式</h3>
-                    <p>🐟 小黄鱼 / 💚 绿色软件都可以<br>
+                    <p>🐟 小黄鱼 / 💚 绿色软件均可<br>
                     <span class="highlight">※ 绿色软件需先付后肝哦！</span></p >
                 </div>
             </div>
 
             <div class="tags">
-                <span class="tag">🍱 我自备肉饼蒸蛋</span>
-                <span class="tag">⏳ 每天限量接上岛 6 单</span>
+                <span class="tag">🍱 我自备“菜”</span>
+                <span class="tag">⏳ 每天限量接 6 单</span>
             </div>
         </div>
 
