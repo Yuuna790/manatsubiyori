@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>星布谷地碎钱代肝</title>
     <style>
-        /* 提取图片配色设定变量 */
+        /* 莫兰迪色系：灰白 + 灰蓝 */
         :root {
-            --bg-color: #a89bea; /* 图片背景的香芋紫 */
-            --bg-gradient: linear-gradient(135deg, #b5a8f0 0%, #9583e4 100%);
-            --card-bg: rgba(255, 255, 255, 0.95);
-            --card-bg-blue: #eef1f7; /* 角色帽子的浅灰蓝 */
-            --text-main: #4a4a5a; /* 深灰蓝文字 */
-            --text-light: #7a7a8d;
-            --accent-color: #6d5cd8; /* 深一点的紫色用于强调 */
-            --radius-lg: 24px;
-            --radius-md: 16px;
-            --shadow: 0 8px 24px rgba(85, 70, 160, 0.15);
+            --bg-gradient: linear-gradient(135deg, #eef1f5 0%, #d8e0e8 100%); /* 柔和的灰蓝背景渐变 */
+            --card-bg: rgba(255, 255, 255, 0.9); /* 带一点透明度的灰白 */
+            --card-bg-blue: #e6eaee; /* 浅灰蓝卡片背景 */
+            --text-main: #4a5568; /* 深灰蓝文字，不刺眼 */
+            --text-light: #7c8b9d; /* 浅灰蓝次要文字 */
+            --accent-color: #6b7b8d; /* 雾霾蓝/灰蓝色强调色 */
+            --highlight: #c28b8b; /* 莫兰迪豆沙红，用于强调提醒 */
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 6px 20px rgba(107, 123, 141, 0.08); /* 柔和阴影 */
         }
 
         * {
@@ -51,58 +51,44 @@
             border-radius: var(--radius-lg);
             padding: 24px;
             box-shadow: var(--shadow);
-            transition: transform 0.2s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             backdrop-filter: blur(10px);
             display: flex;
             flex-direction: column;
             justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.5); /* 细微的白色边框增加质感 */
         }
 
         .bento-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(107, 123, 141, 0.12);
         }
 
         /* 头部大标题（横跨两列） */
         .header-card {
             grid-column: span 2;
             text-align: center;
+            padding: 35px 20px;
             background: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 30px 20px;
-            box-shadow: var(--shadow);
             position: relative;
-            overflow: hidden;
         }
-        
-        /* 标题装饰元素，模仿图片里的耳朵 */
-        .header-card::before,
-        .header-card::after {
-            content: '';
-            position: absolute;
-            top: -10px;
-            width: 40px;
-            height: 40px;
-            background: #eef1f7;
-            border-radius: 50%;
-            z-index: -1;
-        }
-        .header-card::before { left: 20px; }
-        .header-card::after { right: 20px; }
 
         .header-card h1 {
             font-size: 24px;
             color: var(--accent-color);
-            margin-bottom: 8px;
-            letter-spacing: 2px;
+            margin-bottom: 12px;
+            letter-spacing: 1.5px;
+            font-weight: 600;
         }
 
         .header-card p {
             font-size: 14px;
             color: var(--text-light);
-            background: #eef1f7;
+            background: var(--card-bg-blue);
             display: inline-block;
-            padding: 4px 12px;
+            padding: 6px 16px;
             border-radius: 20px;
+            letter-spacing: 1px;
         }
 
         /* 价格卡片组 */
@@ -118,25 +104,25 @@
             border-radius: var(--radius-md);
             padding: 20px 10px;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(85, 70, 160, 0.08);
-            border: 2px solid transparent;
+            box-shadow: var(--shadow);
+            border: 1px solid transparent;
             transition: all 0.3s ease;
         }
 
         .price-card:hover {
             border-color: var(--accent-color);
-            background: #f8f6ff;
+            background: #ffffff;
         }
 
         .price-card .amount {
             font-size: 22px;
-            font-weight: bold;
+            font-weight: 600;
             color: var(--accent-color);
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .price-card .desc {
-            font-size: 12px;
+            font-size: 13px;
             color: var(--text-light);
         }
 
@@ -147,13 +133,15 @@
 
         .service-card h3 {
             font-size: 16px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             color: var(--accent-color);
+            font-weight: 600;
         }
 
         .service-card p {
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.6;
+            color: var(--text-main);
         }
 
         /* 支付方式卡片 */
@@ -163,18 +151,20 @@
         
         .payment-card h3 {
             font-size: 16px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             color: var(--accent-color);
+            font-weight: 600;
         }
 
         .payment-card p {
             font-size: 14px;
             line-height: 1.6;
+            color: var(--text-main);
         }
 
         .highlight {
-            color: #d9534f;
-            font-weight: bold;
+            color: var(--highlight);
+            font-weight: 600;
         }
 
         /* 备注卡片（横跨两列） */
@@ -198,7 +188,7 @@
             color: var(--text-main);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         /* 响应式调整：手机端适配 */
@@ -212,6 +202,9 @@
             }
             .bento-container {
                 gap: 12px;
+            }
+            .header-card h1 {
+                font-size: 20px;
             }
         }
     </style>
